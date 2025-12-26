@@ -1,0 +1,172 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="E-Commerce Class Diagram" id="0">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- ENUMS -->
+        <mxCell id="EnumRole" value="&lt;&lt;enumeration&gt;&gt;&#xa;Role" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="40" y="80" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="EnumRoleVals" value="ADMIN&#xa;CLIENT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="EnumRole" vertex="1">
+          <mxGeometry y="30" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="EnumStatus" value="&lt;&lt;enumeration&gt;&gt;&#xa;OrderStatus" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="440" y="80" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="EnumStatusVals" value="PENDING&#xa;PAID&#xa;CANCELLED" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="EnumStatus" vertex="1">
+          <mxGeometry y="30" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- USER CLASS -->
+        <mxCell id="User" value="User" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="200" width="220" height="134" as="geometry" />
+        </mxCell>
+        <!-- Attributes Height = 80 -->
+        <mxCell id="UserAttr" value="- id: UUID&#xa;- email: string&#xa;- passwordHash: string&#xa;- role: Role&#xa;- createdAt: Date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="User" vertex="1">
+          <mxGeometry y="26" width="220" height="80" as="geometry" />
+        </mxCell>
+        <!-- Separator starts at 26+80 = 106 -->
+        <mxCell id="UserSep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;strokeColor=inherit;" parent="User" vertex="1">
+          <mxGeometry y="106" width="220" height="8" as="geometry" />
+        </mxCell>
+        <!-- Methods start at 106+8 = 114 -->
+        <mxCell id="UserMeth" value="+ constructor()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="User" vertex="1">
+          <mxGeometry y="114" width="220" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ORDER CLASS -->
+        <mxCell id="Order" value="Order" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="390" y="200" width="220" height="114" as="geometry" />
+        </mxCell>
+        <!-- Attributes Height = 60 -->
+        <mxCell id="OrderAttr" value="- id: UUID&#xa;- status: OrderStatus&#xa;- totalPrice: number&#xa;- createdAt: Date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="Order" vertex="1">
+          <mxGeometry y="26" width="220" height="60" as="geometry" />
+        </mxCell>
+        <!-- Separator starts at 26+60 = 86 -->
+        <mxCell id="OrderSep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;strokeColor=inherit;" parent="Order" vertex="1">
+          <mxGeometry y="86" width="220" height="8" as="geometry" />
+        </mxCell>
+        <!-- Methods start at 86+8 = 94 -->
+        <mxCell id="OrderMeth" value="+ constructor()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="Order" vertex="1">
+          <mxGeometry y="94" width="220" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ORDERITEM CLASS -->
+        <mxCell id="OrderItem" value="OrderItem" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="390" y="440" width="220" height="104" as="geometry" />
+        </mxCell>
+        <!-- Attributes Height = 50 -->
+        <mxCell id="OrderItemAttr" value="- id: UUID&#xa;- quantity: number&#xa;- unitPrice: number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="OrderItem" vertex="1">
+          <mxGeometry y="26" width="220" height="50" as="geometry" />
+        </mxCell>
+        <!-- Separator starts at 26+50 = 76 -->
+        <mxCell id="OrderItemSep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;strokeColor=inherit;" parent="OrderItem" vertex="1">
+          <mxGeometry y="76" width="220" height="8" as="geometry" />
+        </mxCell>
+        <!-- Methods start at 76+8 = 84 -->
+        <mxCell id="OrderItemMeth" value="+ constructor()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="OrderItem" vertex="1">
+          <mxGeometry y="84" width="220" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- PRODUCT CLASS -->
+        <mxCell id="Product" value="Product" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="740" y="440" width="240" height="164" as="geometry" />
+        </mxCell>
+        <!-- Attributes Height = 110 (7 lines) -->
+        <mxCell id="ProductAttr" value="- id: UUID&#xa;- name: string&#xa;- description: string&#xa;- price: number&#xa;- category: string&#xa;- isActive: boolean&#xa;- createdAt: Date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="Product" vertex="1">
+          <mxGeometry y="26" width="240" height="110" as="geometry" />
+        </mxCell>
+        <!-- Separator starts at 26+110 = 136 -->
+        <mxCell id="ProductSep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;strokeColor=inherit;" parent="Product" vertex="1">
+          <mxGeometry y="136" width="240" height="8" as="geometry" />
+        </mxCell>
+        <!-- Methods start at 136+8 = 144 -->
+        <mxCell id="ProductMeth" value="+ constructor()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="Product" vertex="1">
+          <mxGeometry y="144" width="240" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- INVENTORY CLASS -->
+        <mxCell id="Inventory" value="Inventory" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="740" y="200" width="240" height="114" as="geometry" />
+        </mxCell>
+        <!-- Attributes Height = 60 -->
+        <mxCell id="InventoryAttr" value="- id: UUID&#xa;- sku: string&#xa;- quantity: number&#xa;- reserved: number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="Inventory" vertex="1">
+          <mxGeometry y="26" width="240" height="60" as="geometry" />
+        </mxCell>
+        <!-- Separator starts at 26+60 = 86 -->
+        <mxCell id="InventorySep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;strokeColor=inherit;" parent="Inventory" vertex="1">
+          <mxGeometry y="86" width="240" height="8" as="geometry" />
+        </mxCell>
+        <!-- Methods start at 86+8 = 94 -->
+        <mxCell id="InventoryMeth" value="+ constructor()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;html=1;" parent="Inventory" vertex="1">
+          <mxGeometry y="94" width="240" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- RELATIONSHIPS -->
+        <mxCell id="Rel_User_Order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=diamond;startFill=1;" parent="1" source="User" target="Order" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Lbl_User" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" parent="Rel_User_Order" vertex="1" connectable="0">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint x="10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Lbl_Order" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" parent="Rel_User_Order" vertex="1" connectable="0">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="-10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="Rel_Order_Item" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=none;startArrow=diamond;startFill=1;" parent="1" source="Order" target="OrderItem" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Lbl_Order_Comp" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" parent="Rel_Order_Item" vertex="1" connectable="0">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint x="-10" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Lbl_Item_Comp" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" parent="Rel_Order_Item" vertex="1" connectable="0">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="Rel_Prod_Item" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;" parent="1" source="Product" target="OrderItem" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="522" />
+              <mxPoint x="680" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Lbl_Prod_Item1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" parent="Rel_Prod_Item" vertex="1" connectable="0">
+          <mxGeometry x="-0.9" relative="1" as="geometry">
+            <mxPoint x="-10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Lbl_Prod_Item2" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" parent="Rel_Prod_Item" vertex="1" connectable="0">
+          <mxGeometry x="0.9" relative="1" as="geometry">
+            <mxPoint x="10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="Rel_Prod_Inv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=none;startArrow=none;" parent="1" source="Product" target="Inventory" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Lbl_Prod_Inv1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" parent="Rel_Prod_Inv" vertex="1" connectable="0">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint x="10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Lbl_Prod_Inv2" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" parent="Rel_Prod_Inv" vertex="1" connectable="0">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="10" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

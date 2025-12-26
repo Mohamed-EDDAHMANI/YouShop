@@ -1,0 +1,131 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: youshop-postgres-dev
+    environment:
+      POSTGRES_DB: youshop
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - youshop-network
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: youshop-rabbitmq-dev
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - youshop-network
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: apps/auth-service/Dockerfile
+    container_name: youshop-auth-service-dev
+    environment:
+      DATABASE_URL: "postgresql://postgres:password@postgres:5432/youshop"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+      JWT_SECRET: super-secret
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - youshop-network
+    restart: unless-stopped
+
+  catalog-service:
+    build:
+      context: .
+      dockerfile: apps/catalog-service/Dockerfile
+    container_name: youshop-catalog-service-dev
+    environment:
+      DATABASE_URL: "postgresql://postgres:password@postgres:5432/youshop"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - youshop-network
+    restart: unless-stopped
+
+  inventory-service:
+    build:
+      context: .
+      dockerfile: apps/inventory-service/Dockerfile
+    container_name: youshop-inventory-service-dev
+    environment:
+      DATABASE_URL: "postgresql://postgres:password@postgres:5432/youshop"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - youshop-network
+    restart: unless-stopped
+
+  orders-service:
+    build:
+      context: .
+      dockerfile: apps/orders-service/Dockerfile
+    container_name: youshop-orders-service-dev
+    environment:
+      DATABASE_URL: "postgresql://postgres:password@postgres:5432/youshop"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - youshop-network
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: apps/gateway/Dockerfile
+    container_name: youshop-gateway-dev
+    ports:
+      - "3000:3000"
+    environment:
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      - rabbitmq
+      - auth-service
+      - catalog-service
+      - inventory-service
+      - orders-service
+    networks:
+      - youshop-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data_dev:
+
+networks:
+  youshop-network:
+    driver: bridge

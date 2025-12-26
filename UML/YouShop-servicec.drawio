@@ -1,0 +1,55 @@
+<mxfile host="65bd71144e">
+    <diagram name="YouShop - Microservices + Classes" id="0">
+        <mxGraphModel dx="2650" dy="995" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="client" value="Client (Web / Mobile)&#xa;----------------&#xa;- Browse Products&#xa;- Register / Login&#xa;- Create Order&#xa;- View Orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5" parent="1" vertex="1">
+                    <mxGeometry x="520" width="320" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="gateway" value="API Gateway&#xa;----------------&#xa;Classes:&#xa;- GatewayController&#xa;- JwtAuthGuard&#xa;- RolesGuard&#xa;Functions:&#xa;- validateJWT()&#xa;- routeRequest()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc" parent="1" vertex="1">
+                    <mxGeometry x="499" y="256" width="360" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth" value="Auth Service&#xa;----------------&#xa;Classes:&#xa;- AuthController&#xa;- AuthService&#xa;- UserEntity&#xa;Functions:&#xa;- register()&#xa;- login()&#xa;- generateJWT()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4" parent="1" vertex="1">
+                    <mxGeometry x="-1" y="256" width="360" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="catalog" value="Catalog Service&#xa;----------------&#xa;Classes:&#xa;- ProductController&#xa;- ProductService&#xa;- ProductEntity&#xa;Functions:&#xa;- createProduct()&#xa;- listProducts()&#xa;- filterProducts()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc" parent="1" vertex="1">
+                    <mxGeometry x="959" y="251" width="360" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="order" value="Order Service&#xa;----------------&#xa;Classes:&#xa;- OrderController&#xa;- OrderService&#xa;- OrderEntity&#xa;- OrderItemEntity&#xa;Functions:&#xa;- createOrder()&#xa;- calculateTotal()&#xa;- changeStatus()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7" parent="1" vertex="1">
+                    <mxGeometry x="20" y="690" width="360" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="inventory" value="Inventory Service&#xa;----------------&#xa;Classes:&#xa;- InventoryController&#xa;- InventoryService&#xa;- InventoryEntity&#xa;Functions:&#xa;- reserveStock()&#xa;- releaseStock()&#xa;- updateStock()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc" parent="1" vertex="1">
+                    <mxGeometry x="1040" y="680" width="360" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="broker" value="RabbitMQ&#xa;----------------&#xa;Events:&#xa;- order.created&#xa;- order.cancelled" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee" parent="1" vertex="1">
+                    <mxGeometry x="520" y="710" width="360" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="c1" value="HTTP" parent="1" source="client" target="gateway" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g1" value="/auth/*" parent="1" source="gateway" target="auth" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g2" value="/products" parent="1" source="gateway" target="catalog" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g3" value="/orders (JWT)" parent="1" source="gateway" target="order" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g4" value="/inventory (Admin)" parent="1" source="gateway" target="inventory" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="publish order.created" parent="1" source="order" target="broker" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="consume" parent="1" source="broker" target="inventory" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="publish order.cancelled" parent="1" source="order" target="broker" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
